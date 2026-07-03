@@ -2772,6 +2772,10 @@ float APlayer_Character::ApplyDamageInternal(float Damage, APlayer_Character* At
 	if (TransformationComp) {
 		TransformationComp->NotifyHittedDuringTransformation(AttackPlayer);
 	}
+	//무기에 설정된 피격 특수 기능 실행
+	if (NowWeapon){
+		NowWeapon->InteractionWeaponFunction(EFunctionInterActionReason::Hitted);
+	}
 
 	bool bSkipRotation = !bApplyRotation;
 	bool bSkipHitReaction = bIsDodging || bSkipRotation || !bUsingHitAction;
